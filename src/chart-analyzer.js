@@ -26,6 +26,23 @@ export class ChartAnalyzer {
     this.isCalibrated = x.p1 && x.p2 && y.p1 && y.p2;
   }
 
+  // Returns { x, y } resolution: units/pixel for linear, decades/pixel for log
+  getResolution() {
+    if (!this.isCalibrated) return null;
+    const res = {};
+    for (const axis of ['x', 'y']) {
+      const { p1, p2, type } = this.calibration[axis];
+      const dpx = Math.abs(p2.pixel - p1.pixel);
+      if (dpx === 0) { res[axis] = null; continue; }
+      if (type === 'log') {
+        res[axis] = { value: Math.abs(Math.log10(p2.value / p1.value)) / dpx, unit: 'dec/px' };
+      } else {
+        res[axis] = { value: Math.abs(p2.value - p1.value) / dpx, unit: 'u/px' };
+      }
+    }
+    return res;
+  }
+
   getValue(pixelX, pixelY) {
     if (!this.isCalibrated) return { x: null, y: null };
 

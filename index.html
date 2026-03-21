@@ -1,185 +1,225 @@
 <!doctype html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chart Analyzer Pro</title>
+    <title>Analizator Wykresów</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./src/style.css">
 </head>
-
 <body>
-    <div id="app">
-        <header class="app-header">
-            <div class="header-brand">
-                <div class="app-logo">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
-                        <!-- Axes -->
-                        <line x1="5" y1="19" x2="5" y2="5"  stroke="rgba(0,0,0,0.5)" stroke-width="1.4" stroke-linecap="round"/>
-                        <line x1="5" y1="19" x2="19" y2="19" stroke="rgba(0,0,0,0.5)" stroke-width="1.4" stroke-linecap="round"/>
-                        <!-- Data line -->
-                        <polyline points="5,17 8,13 11,15 15,8 19,10"
-                            fill="none" stroke="rgba(0,0,0,0.75)" stroke-width="1.8"
-                            stroke-linecap="round" stroke-linejoin="round"/>
-                        <!-- Crosshair dot -->
-                        <circle cx="15" cy="8" r="1.9" fill="rgba(0,0,0,0.85)"/>
-                        <!-- Crosshair lines -->
-                        <line x1="15" y1="5.5" x2="15" y2="10.5" stroke="rgba(0,0,0,0.6)" stroke-width="1.1"/>
-                        <line x1="12.5" y1="8" x2="17.5" y2="8"  stroke="rgba(0,0,0,0.6)" stroke-width="1.1"/>
+<div id="app">
+
+    <!-- ── HEADER ── -->
+    <header class="app-header">
+        <div class="header-brand">
+            <div class="app-logo">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+                    <line x1="5" y1="19" x2="5"  y2="5"  stroke="rgba(0,0,0,0.5)" stroke-width="1.4" stroke-linecap="round"/>
+                    <line x1="5" y1="19" x2="19" y2="19" stroke="rgba(0,0,0,0.5)" stroke-width="1.4" stroke-linecap="round"/>
+                    <polyline points="5,17 8,13 11,15 15,8 19,10" fill="none" stroke="rgba(0,0,0,0.75)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="15" cy="8" r="1.9" fill="rgba(0,0,0,0.85)"/>
+                    <line x1="15" y1="5.5" x2="15" y2="10.5" stroke="rgba(0,0,0,0.6)" stroke-width="1.1"/>
+                    <line x1="12.5" y1="8"  x2="17.5" y2="8"  stroke="rgba(0,0,0,0.6)" stroke-width="1.1"/>
+                </svg>
+            </div>
+            <div class="header-title-group">
+                <h1 data-i18n="appTitle">Analizator <span class="highlight">Wykresów</span></h1>
+                <p class="subtitle" data-i18n="subtitle">Wyciągaj precyzyjne dane z wykresów logarytmicznych i liniowych</p>
+            </div>
+        </div>
+        <div class="header-controls">
+            <div class="lang-buttons">
+                <button class="lang-btn active" data-lang="pl" title="Polski">🇵🇱</button>
+                <button class="lang-btn" data-lang="en" title="English">🇬🇧</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ── MAIN ── -->
+    <main class="main-content">
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <div class="upload-section">
+                <label for="file-upload" class="custom-file-upload">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
                     </svg>
-                </div>
-                <div class="header-title-group">
-                    <h1 data-i18n="appTitle">Analizator <span class="highlight">Wykresów</span></h1>
-                    <p class="subtitle" data-i18n="subtitle">Wyciągaj precyzyjne dane z wykresów logarytmicznych i liniowych</p>
+                    <span data-i18n="uploadLabel">Wgraj Wykres</span>
+                </label>
+                <input id="file-upload" type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml,image/bmp,.wmf,image/wmf,image/x-wmf" />
+            </div>
+            <div class="calibration-status">
+                <span id="status-text" data-i18n="statusInitial">Wgraj obraz, aby rozpocząć</span>
+                <div class="steps-indicator">
+                    <div class="step" id="step-upload"    data-active="true" data-i18n="stepUpload">1. Wgraj</div>
+                    <div class="step" id="step-calibrate" data-i18n="stepCalibrate">2. Kalibruj</div>
+                    <div class="step" id="step-analyze"   data-i18n="stepAnalyze">3. Analizuj</div>
                 </div>
             </div>
-            <div class="header-controls">
-                <div class="lang-buttons">
-                    <button class="lang-btn active" data-lang="pl" title="Polski">🇵🇱</button>
-                    <button class="lang-btn" data-lang="en" title="English">🇬🇧</button>
-                </div>
-            </div>
-        </header>
+        </div>
 
-        <main class="main-content">
-            <div class="toolbar">
-                <div class="upload-section">
-                    <label for="file-upload" class="custom-file-upload">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                            <polyline points="17 8 12 3 7 8" />
-                            <line x1="12" y1="3" x2="12" y2="15" />
-                        </svg>
-                        <span data-i18n="uploadLabel">Wgraj Wykres</span>
-                    </label>
-                    <input id="file-upload" type="file" accept="image/*" />
-                </div>
+        <!-- Workspace -->
+        <div class="workspace">
 
-                <div class="calibration-status">
-                    <span id="status-text" data-i18n="statusInitial">Wgraj obraz, aby rozpocząć</span>
-                    <div class="steps-indicator">
-                        <div class="step" id="step-upload" data-active="true" data-i18n="stepUpload">1. Wgraj</div>
-                        <div class="step" id="step-calibrate" data-i18n="stepCalibrate">2. Kalibruj</div>
-                        <div class="step" id="step-analyze" data-i18n="stepAnalyze">3. Analizuj</div>
-                    </div>
-                </div>
-            </div>
+            <!-- chart-row: chart + points sidebar side by side -->
+            <div class="chart-row">
 
-            <div class="workspace">
+                <!-- Chart canvas area -->
                 <div class="chart-container" id="chart-container">
                     <div class="placeholder-content">
                         <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
                             class="placeholder-icon">
-                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                            <circle cx="8.5" cy="8.5" r="1.5" />
-                            <polyline points="21 15 16 10 5 21" />
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                            <polyline points="21 15 16 10 5 21"/>
                         </svg>
                         <p data-i18n="placeholderText">Przeciągnij i upuść lub kliknij, aby wgrać</p>
                     </div>
-                    <div id="magnifier" class="magnifier hidden"></div>
+                    <div id="magnifier" class="magnifier">
+                        <canvas id="magnifier-canvas" width="140" height="140"></canvas>
+                    </div>
                     <img id="chart-image" src="" alt="Chart" draggable="false" />
                     <canvas id="overlay-canvas"></canvas>
+                    <div id="crosshair-h" class="crosshair-line crosshair-h"></div>
+                    <div id="crosshair-v" class="crosshair-line crosshair-v"></div>
                     <div id="hover-tooltip" class="tooltip hidden">
-                        <div class="tooltip-row"><span class="label">X:</span> <span class="value"
-                                id="tooltip-x">--</span></div>
-                        <div class="tooltip-row"><span class="label">Y:</span> <span class="value"
-                                id="tooltip-y">--</span></div>
+                        <div class="tooltip-row"><span class="label">X:</span><span class="value" id="tooltip-x">--</span></div>
+                        <div class="tooltip-row"><span class="label">Y:</span><span class="value" id="tooltip-y">--</span></div>
+                    </div>
+                    <div class="canvas-instruction hidden" id="canvas-instruction">
+                        <span class="ci-text" id="canvas-instruction-text"></span>
+                    </div>
+                </div><!-- /chart-container -->
+
+                <!-- Points sidebar — fixed width, always same size in analysis mode -->
+                <aside class="points-sidebar hidden" id="points-sidebar">
+                    <div class="ps-header">
+                        <span class="ps-title" data-i18n="pointsListTitle">Punkty</span>
+                        <div class="ps-actions">
+                            <button id="btn-copy-csv"     class="btn secondary sm" disabled data-i18n="btnCSV">⬇ CSV</button>
+                            <button id="btn-clear-points" class="btn secondary sm" disabled data-i18n="btnClearPoints">Wyczyść</button>
+                        </div>
+                    </div>
+                    <div class="ps-empty" id="ps-empty">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"
+                            style="opacity:0.3">
+                            <circle cx="12" cy="12" r="9"/>
+                            <line x1="12" y1="8" x2="12" y2="16"/>
+                            <line x1="8" y1="12" x2="16" y2="12"/>
+                        </svg>
+                        <span data-i18n="psEmptyHint">Kliknij na wykres<br>aby dodać punkt</span>
+                    </div>
+                    <div class="ps-list hidden" id="ps-list">
+                        <table class="points-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="ptColNum">#</th>
+                                    <th>X</th>
+                                    <th>Y</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="points-tbody"></tbody>
+                        </table>
+                    </div>
+                </aside>
+
+            </div><!-- /chart-row -->
+
+            <!-- Bottom panel — calibration OR analysis controls -->
+            <div class="bottom-panel hidden" id="bottom-panel">
+
+                <!-- CALIBRATION controls -->
+                <div class="bp-calibration" id="bp-calibration">
+                    <div class="bp-section">
+                        <span class="bp-label" data-i18n="calibrationModeLabel">Tryb</span>
+                        <div class="pill-toggle" id="calib-mode-toggle">
+                            <button class="pill-btn active" data-mode="2point" data-i18n="mode2PointShort">2-pkt</button>
+                            <button class="pill-btn"        data-mode="4point" data-i18n="mode4PointShort">4-pkt</button>
+                        </div>
+                    </div>
+                    <div class="bp-sep"></div>
+                    <div class="bp-actions">
+                        <button id="btn-undo"              class="btn secondary sm" disabled data-i18n="btnUndo">↩ Cofnij</button>
+                        <button id="btn-reset-calibration" class="btn secondary sm"          data-i18n="btnReset">Resetuj</button>
+                    </div>
+                    <div id="inline-error"></div>
+                    <button id="btn-finish-calibration" class="btn primary" disabled data-i18n="btnFinish">Zakończ Kalibrację</button>
+                </div>
+
+                <!-- ANALYSIS controls (simple row, no list — list is in sidebar) -->
+                <div class="bp-analysis hidden" id="bp-analysis">
+                    <div class="bp-value-card">
+                        <span class="bp-value-label">X</span>
+                        <span class="bp-value-num" id="current-x">--</span>
+                    </div>
+                    <div class="bp-value-divider"></div>
+                    <div class="bp-value-card">
+                        <span class="bp-value-label">Y</span>
+                        <span class="bp-value-num" id="current-y">--</span>
+                    </div>
+                    <div class="bp-value-divider"></div>
+                    <div class="bp-res-info">
+                        <span class="bp-res-row"><span class="bp-res-label">X</span><span class="bp-res-val" id="res-x">--</span></span>
+                        <span class="bp-res-row"><span class="bp-res-label">Y</span><span class="bp-res-val" id="res-y">--</span></span>
+                    </div>
+                    <button class="btn secondary sm" id="btn-recalibrate" data-i18n="btnRecalibrate">↺ Kalibruj</button>
+                </div>
+
+                <!-- AXIS TYPE toggles — always visible once image is loaded -->
+                <div class="bp-sep bp-sep-axis hidden" id="bp-sep-axis"></div>
+                <div class="bp-axis-toggles hidden" id="bp-axis-toggles">
+                    <div class="bp-section">
+                        <span class="bp-label" data-i18n="xAxisTitle">Oś X</span>
+                        <div class="pill-toggle">
+                            <button class="pill-btn"        data-axis="x" data-type="linear" data-i18n="linearShort">Lin</button>
+                            <button class="pill-btn active" data-axis="x" data-type="log"    data-i18n="logShort">Log</button>
+                        </div>
+                    </div>
+                    <div class="bp-section">
+                        <span class="bp-label" data-i18n="yAxisTitle">Oś Y</span>
+                        <div class="pill-toggle">
+                            <button class="pill-btn active" data-axis="y" data-type="linear" data-i18n="linearShort">Lin</button>
+                            <button class="pill-btn"        data-axis="y" data-type="log"    data-i18n="logShort">Log</button>
+                        </div>
+                    </div>
+                    <div class="bp-sep"></div>
+                    <div class="bp-section">
+                        <span class="bp-label" data-i18n="magZoomLabel">Lupa</span>
+                        <div class="pill-toggle" id="mag-zoom-toggle">
+                            <button class="pill-btn"        data-zoom="1">x1</button>
+                            <button class="pill-btn active" data-zoom="2">x2</button>
+                            <button class="pill-btn"        data-zoom="3">x3</button>
+                            <button class="pill-btn"        data-zoom="4">x4</button>
+                            <button class="pill-btn"        data-zoom="5">x5</button>
+                        </div>
                     </div>
                 </div>
 
-                <aside class="sidebar">
-                    <div class="panel calibration-panel">
-                        <h2 data-i18n="calibrationPanelTitle">Kalibracja</h2>
+            </div><!-- /bottom-panel -->
 
-                        <div class="input-group" style="margin-bottom: 1.5rem;">
-                            <label data-i18n="calibrationModeLabel">Tryb Kalibracji</label>
-                            <select id="calibration-mode">
-                                <option value="2point" selected data-i18n="mode2Point">2-Punktowa (Przekątna)</option>
-                                <option value="4point" data-i18n="mode4Point">4-Punktowa (Osie)</option>
-                            </select>
-                        </div>
+        </div><!-- /workspace -->
+    </main>
+</div>
 
-                        <p class="instruction" id="calibration-instruction" data-i18n="instructionInitial">Ustaw punkty,
-                            aby zdefiniować osie.</p>
+<!-- Hidden backing inputs — written by floating inputs, read by finishCalibration -->
+<div aria-hidden="true" style="display:none">
+    <input type="number" id="x1-val" step="any">
+    <input type="number" id="x2-val" step="any">
+    <input type="number" id="y1-val" step="any">
+    <input type="number" id="y2-val" step="any">
+</div>
 
-                        <div class="axis-config">
-                            <h3 data-i18n="xAxisTitle">Oś X</h3>
-                            <div class="input-group">
-                                <label data-i18n="typeLabel">Typ</label>
-                                <select id="x-axis-type">
-                                    <option value="linear" data-i18n="linear">Liniowa</option>
-                                    <option value="log" selected data-i18n="log">Logarytmiczna</option>
-                                </select>
-                            </div>
-                            <div class="point-inputs">
-                                <div class="input-row">
-                                    <span class="point-color" style="background: #ef4444;"></span>
-                                    <label data-i18n="x1Label">X1 (Min)</label>
-                                    <input type="number" id="x1-val" placeholder="e.g. 0.009" step="any">
-                                </div>
-                                <div class="input-row">
-                                    <span class="point-color" style="background: #f97316;"></span>
-                                    <label data-i18n="x2Label">X2 (Max)</label>
-                                    <input type="number" id="x2-val" placeholder="e.g. 30" step="any">
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="axis-config">
-                            <h3 data-i18n="yAxisTitle">Oś Y</h3>
-                            <div class="input-group">
-                                <label data-i18n="typeLabel">Typ</label>
-                                <select id="y-axis-type">
-                                    <option value="linear" selected data-i18n="linear">Liniowa</option>
-                                    <option value="log" data-i18n="log">Logarytmiczna</option>
-                                </select>
-                            </div>
-                            <div class="point-inputs">
-                                <div class="input-row">
-                                    <span class="point-color" style="background: #3b82f6;"></span>
-                                    <label data-i18n="y1Label">Y1 (Min)</label>
-                                    <input type="number" id="y1-val" placeholder="e.g. 0" step="any">
-                                </div>
-                                <div class="input-row">
-                                    <span class="point-color" style="background: #8b5cf6;"></span>
-                                    <label data-i18n="y2Label">Y2 (Max)</label>
-                                    <input type="number" id="y2-val" placeholder="e.g. 130" step="any">
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="btn-row">
-                            <button id="btn-reset-calibration" class="btn secondary" data-i18n="btnReset">Resetuj</button>
-                            <button id="btn-undo" class="btn secondary" disabled data-i18n="btnUndo" title="Ctrl+Z">↩ Cofnij</button>
-                        </div>
-                        <button id="btn-finish-calibration" class="btn primary" disabled data-i18n="btnFinish">Zakończ
-                            Kalibrację</button>
-                    </div>
-
-                    <div class="panel info-panel">
-                        <h2 data-i18n="currentValueTitle">Aktualna Wartość</h2>
-                        <div class="value-display">
-                            <div class="value-box">
-                                <span class="label" data-i18n="xAxisTitle">Oś X</span>
-                                <span class="value-large" id="current-x">--</span>
-                            </div>
-                            <div class="value-box">
-                                <span class="label" data-i18n="yAxisTitle">Oś Y</span>
-                                <span class="value-large" id="current-y">--</span>
-                            </div>
-                        </div>
-                    </div>
-                </aside>
-            </div>
-        </main>
-    </div>
-    <script type="module" src="/src/main.js"></script>
+<script type="module" src="/src/main.js"></script>
 </body>
-
 </html>

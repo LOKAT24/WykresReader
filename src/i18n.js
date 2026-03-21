@@ -22,23 +22,26 @@ export const translations = {
         x2Label: 'X2 (Max)',
         y1Label: 'Y1 (Min)',
         y2Label: 'Y2 (Max)',
-        btnReset: 'Resetuj Punkty',
+        btnReset: 'Resetuj',
+        btnUndo: '↩ Cofnij',
         btnFinish: 'Zakończ Kalibrację',
         currentValueTitle: 'Aktualna Wartość',
 
-        // Dynamic
-        calibStep2Point1: 'Kliknij Lewy-Dół (Min X, Min Y)',
-        calibStep2Point2: 'Kliknij Prawy-Góra (Max X, Max Y)',
-        calibStep4PointX1: 'Kliknij Minimum Osi X (Lewo)',
-        calibStep4PointX2: 'Kliknij Maksimum Osi X (Prawo)',
-        calibStep4PointY1: 'Kliknij Minimum Osi Y (Dół)',
-        calibStep4PointY2: 'Kliknij Maksimum Osi Y (Góra)',
+        // Calibration steps — "Zaznacz" zamiast "Kliknij lewy/prawy"
+        // żeby nie mylić z prawym przyciskiem myszy
+        calibStep2Point1: '① Zaznacz lewy-dolny narożnik układu (Min X, Min Y)',
+        calibStep2Point2: '② Zaznacz prawy-górny narożnik układu (Max X, Max Y)',
+        calibStep4PointX1: '① Oś X — zaznacz punkt minimalny (lewy kraniec)',
+        calibStep4PointX2: '② Oś X — zaznacz punkt maksymalny (prawy kraniec)',
+        calibStep4PointY1: '③ Oś Y — zaznacz punkt minimalny (dolny kraniec)',
+        calibStep4PointY2: '④ Oś Y — zaznacz punkt maksymalny (górny kraniec)',
 
         calibStatusPrefix: 'Kalibracja: ',
         analyzeInstruction: 'Najedź na wykres, aby odczytać wartości.',
         analyzeStatus: 'Gotowy do analizy',
-        finishInstruction: 'Wpisz wartości punktów i kliknij Zakończ.',
-        alertEnterValues: 'Proszę wpisać wszystkie wartości dla osi.'
+        finishInstruction: 'Wpisz wartości przy punktach i kliknij Zakończ.',
+        alertEnterValues: 'Uzupełnij wszystkie wartości dla zaznaczonych punktów.',
+        undoHint: 'Ctrl+Z — cofnij ostatni punkt',
     },
     en: {
         appTitle: 'Chart Analyzer <span class="highlight">Pro</span>',
@@ -63,23 +66,24 @@ export const translations = {
         x2Label: 'X2 (Max)',
         y1Label: 'Y1 (Min)',
         y2Label: 'Y2 (Max)',
-        btnReset: 'Reset Points',
+        btnReset: 'Reset',
+        btnUndo: '↩ Undo',
         btnFinish: 'Finish Calibration',
         currentValueTitle: 'Current Value',
 
-        // Dynamic
-        calibStep2Point1: 'Click Bottom-Left (Min X, Min Y)',
-        calibStep2Point2: 'Click Top-Right (Max X, Max Y)',
-        calibStep4PointX1: 'Click on X-Axis Minimum Point (Left)',
-        calibStep4PointX2: 'Click on X-Axis Maximum Point (Right)',
-        calibStep4PointY1: 'Click on Y-Axis Minimum Point (Bottom)',
-        calibStep4PointY2: 'Click on Y-Axis Maximum Point (Top)',
+        calibStep2Point1: '① Mark the bottom-left corner (Min X, Min Y)',
+        calibStep2Point2: '② Mark the top-right corner (Max X, Max Y)',
+        calibStep4PointX1: '① X-Axis — mark the minimum point (leftmost)',
+        calibStep4PointX2: '② X-Axis — mark the maximum point (rightmost)',
+        calibStep4PointY1: '③ Y-Axis — mark the minimum point (bottom)',
+        calibStep4PointY2: '④ Y-Axis — mark the maximum point (top)',
 
         calibStatusPrefix: 'Calibrating: ',
-        analyzeInstruction: 'Hover over the chart to see values.',
+        analyzeInstruction: 'Hover over the chart to read values.',
         analyzeStatus: 'Ready to Analyze',
-        finishInstruction: 'Enter values for the points and click Finish.',
-        alertEnterValues: 'Please enter all value fields for the axes.'
+        finishInstruction: 'Enter values next to the points, then click Finish.',
+        alertEnterValues: 'Please fill in all values for the marked points.',
+        undoHint: 'Ctrl+Z — undo last point',
     }
 };
 
@@ -87,15 +91,11 @@ export function updateDOM(lang) {
     const t = translations[lang];
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (t[key]) {
-            if (el.tagName === 'INPUT' && el.getAttribute('placeholder')) {
-                // If it's an input with placeholder, we might want to translate placeholder?
-                // For now, the inputs are numbers, so placeholders are "e.g. 0.009". 
-                // Let's assume we don't translate those specific examples or handle them separately if needed.
-                // But wait, the task list has labels like "X1 (Min)" which are labels, not placeholders.
-            } else {
-                el.innerHTML = t[key];
-            }
+        if (!t[key]) return;
+        if (el.tagName === 'OPTION' || el.tagName === 'BUTTON' || el.tagName === 'LABEL' || el.tagName === 'SPAN') {
+            el.innerHTML = t[key];
+        } else {
+            el.innerHTML = t[key];
         }
     });
 }
